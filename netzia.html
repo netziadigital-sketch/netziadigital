@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netzia · Digital Solutions para Negocios Latinos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --celeste: #5BB8D4;
+    --celeste-dark: #3A9BBD;
+    --celeste-light: #E8F6FB;
+    --dorado: #C9A84C;
+    --dorado-light: #F5EDD4;
+    --negro: #0F1923;
+    --gris: #4A5568;
+    --gris-claro: #F7F9FC;
+    --blanco: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--negro);
+    background: var(--blanco);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background .35s, padding .35s, border-color .35s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(14px);
+    border-bottom-color: rgba(91,184,212,.15);
+    padding: .85rem 4rem;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    text-decoration: none;
+  }
+  .nav-logo svg { width: 36px; height: 36px; }
+  .nav-brand {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 4px;
+    transition: color .35s;
+  }
+  .nav-brand .ne { font-weight: 300; color: var(--celeste); }
+  .nav-brand .t  { font-weight: 700; color: var(--dorado); }
+  .nav-brand .zia{ font-weight: 300; color: var(--celeste); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,.75);
+    font-size: .88rem;
+    font-weight: 400;
+    letter-spacing: .5px;
+    transition: color .25s;
+  }
+  nav.scrolled .nav-links a { color: var(--gris); }
+  .nav-links a:hover { color: var(--dorado) !important; }
+  .nav-cta {
+    background: var(--celeste) !important;
+    color: var(--blanco) !important;
+    padding: .6rem 1.4rem;
+    border-radius: 4px;
+    transition: background .25s !important;
+  }
+  .nav-cta:hover { background: var(--celeste-dark) !important; }
+
+  /* ─── HERO CON VIDEO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--negro);
+  }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      135deg,
+      rgba(15,25,35,.88) 0%,
+      rgba(15,25,35,.72) 40%,
+      rgba(15,25,35,.55) 70%,
+      rgba(91,184,212,.12) 100%
+    );
+  }
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-image:
+      linear-gradient(rgba(91,184,212,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91,184,212,.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 9rem 4rem 5rem;
+    max-width: 780px;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: rgba(201,168,76,.15);
+    border: 1px solid rgba(201,168,76,.35);
+    color: var(--dorado);
+    padding: .4rem 1.1rem;
+    border-radius: 2px;
+    font-size: .72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp .7s ease .15s forwards;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--blanco);
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: fadeUp .85s ease .3s forwards;
+  }
+  .hero h1 em { font-style: normal; color: var(--celeste); }
+  .hero h1 strong { font-weight: 600; color: var(--dorado); }
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,.68);
+    margin-bottom: 2.8rem;
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp .85s ease .48s forwards;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp .8s ease .64s forwards;
+  }
+  .btn-primary {
+    background: var(--celeste);
+    color: var(--blanco);
+    padding: 1rem 2.2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 500;
+    letter-spacing: .5px;
+    transition: all .3s;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .btn-primary:hover { background: var(--celeste-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,184,212,.3); }
+  .btn-secondary {
+    background: transparent;
+    color: rgba(255,255,255,.85);
+    padding: .95rem 2rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,.22);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 400;
+    transition: all .3s;
+  }
+  .btn-secondary:hover { border-color: var(--celeste); color: var(--celeste); }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    opacity: 0;
+    animation: fadeUp .7s ease 1.1s forwards;
+  }
+  .hero-scroll span {
+    font-size: .62rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.3);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(201,168,76,.8), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker {
+    background: var(--dorado);
+    overflow: hidden;
+    padding: .9rem 0;
+    position: relative;
+    z-index: 10;
+  }
+  .ticker-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-item {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blanco);
+    padding: 0 2.5rem;
+  }
+  .ticker-item::after { content: '✦'; margin-left: 2.5rem; opacity: .6; }
+
+  /* ─── STATS ─── */
+  .stats {
+    background: var(--celeste-light);
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    border-bottom: 1px solid rgba(91,184,212,.2);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: var(--celeste-dark);
+    display: block;
+  }
+  .stat-label {
+    font-size: .78rem;
+    color: var(--gris);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: .3rem;
+  }
+
+  /* ─── SECCIÓN GENÉRICA ─── */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    display: inline-block;
+    color: var(--dorado);
+    font-size: .72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--negro);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: normal; color: var(--celeste); }
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--gris);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── SERVICIOS ─── */
+  .servicios { background: var(--blanco); }
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .servicio-card {
+    background: var(--gris-claro);
+    border: 1px solid rgba(91,184,212,.15);
+    border-radius: 8px;
+    padding: 2.5rem;
+    transition: all .35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--celeste), var(--dorado));
+    opacity: 0;
+    transition: opacity .35s;
+  }
+  .servicio-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(91,184,212,.15); }
+  .servicio-card:hover::before { opacity: 1; }
+  .servicio-icon {
+    width: 52px; height: 52px;
+    background: var(--celeste-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .servicio-icon svg { width: 26px; height: 26px; stroke: var(--celeste); fill: none; stroke-width: 1.5; }
+  .servicio-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--negro);
+    margin-bottom: .8rem;
+  }
+  .servicio-card p {
+    font-size: .88rem;
+    color: var(--gris);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .servicio-lista { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .servicio-lista li {
+    font-size: .83rem;
+    color: var(--gris);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .servicio-lista li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--dorado);
+    flex-shrink: 0;
+  }
+
+  /* ─── PORTAFOLIO ─── */
+  .portafolio { background: var(--negro); padding: 6rem 0; }
+  .portafolio-header { padding: 0 4rem; margin-bottom: 3.5rem; }
+  .portafolio .section-tag { color: var(--dorado); }
+  .portafolio .section-title { color: var(--blanco); }
+  .portafolio .section-title em { color: var(--celeste); }
+  .portafolio .section-subtitle { color: rgba(255,255,255,.55); }
+
+  .carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+  .carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem 4rem 2rem;
+    transition: transform .5s cubic-bezier(.25,.46,.45,.94);
+    will-change: transform;
+  }
+  .proyecto-card {
+    flex: 0 0 calc(33.333% - 1rem);
+    min-width: 320px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all .35s;
+  }
+  .proyecto-card:hover {
+    border-color: rgba(91,184,212,.4);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  }
+  .proyecto-img {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .proyecto-bg {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .proyecto-bg-piscinas  { background: linear-gradient(135deg, #062840 0%, #0e6a8a 60%, #5BB8D4 100%); }
+  .proyecto-bg-coaching  { background: linear-gradient(135deg, #2d1254 0%, #7b3fa6 60%, #b07fd4 100%); }
+  .proyecto-bg-realtor   { background: linear-gradient(135deg, #0f2d1c 0%, #1e6b45 60%, #52b788 100%); }
+  .proyecto-bg-dental    { background: linear-gradient(135deg, #0d1f3c 0%, #1b4080 60%, #5BB8D4 100%); }
+  .proyecto-icon-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: .12;
+  }
+  .proyecto-icon-bg svg { width: 180px; height: 180px; }
+  .proyecto-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    background: rgba(0,0,0,.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.15);
+    padding: .35rem .85rem;
+    border-radius: 20px;
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.85);
+  }
+  .proyecto-resultado {
+    position: absolute;
+    bottom: 1rem; right: 1rem;
+    background: var(--dorado);
+    color: var(--blanco);
+    padding: .4rem .9rem;
+    border-radius: 4px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+  .proyecto-content { padding: 1.8rem; }
+  .proyecto-servicio {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--celeste);
+    margin-bottom: .6rem;
+  }
+  .proyecto-nombre {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--blanco);
+    margin-bottom: .6rem;
+    line-height: 1.2;
+  }
+  .proyecto-desc {
+    font-size: .83rem;
+    color: rgba(255,255,255,.5);
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+  }
+  .proyecto-logro {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: rgba(91,184,212,.1);
+    border: 1px solid rgba(91,184,212,.2);
+    border-radius: 6px;
+    padding: .7rem 1rem;
+  }
+  .proyecto-logro svg { width: 16px; height: 16px; stroke: var(--celeste); fill: none; stroke-width: 2; flex-shrink: 0; }
+  .proyecto-logro span { font-size: .8rem; color: rgba(255,255,255,.75); font-weight: 500; }
+  .proyecto-logro strong { color: var(--celeste); }
+
+  .carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding: 0 4rem;
+  }
+  .carousel-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.05);
+    color: rgba(255,255,255,.7);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .25s;
+    flex-shrink: 0;
+  }
+  .carousel-btn:hover { border-color: var(--celeste); background: rgba(91,184,212,.15); color: var(--celeste); }
+  .carousel-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .carousel-dots {
+    display: flex;
+    gap: .6rem;
+  }
+  .carousel-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    cursor: pointer;
+    transition: all .25s;
+    border: none;
+  }
+  .carousel-dot.active { background: var(--celeste); transform: scale(1.3); }
+
+  /* ─── PROCESO ─── */
+  .proceso { background: var(--negro); }
+  .proceso .section-title { color: var(--blanco); }
+  .proceso .section-subtitle { color: rgba(255,255,255,.55); }
+  .proceso-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+  }
+  .proceso-steps::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: 4rem; right: 4rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--celeste), var(--dorado), var(--celeste));
+    opacity: .25;
+  }
+  .paso { text-align: center; padding: 1rem; position: relative; }
+  .paso-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--celeste);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--celeste);
+    background: var(--negro);
+    position: relative;
+    z-index: 1;
+  }
+  .paso h4 { font-size: 1rem; font-weight: 500; color: var(--blanco); margin-bottom: .5rem; }
+  .paso p { font-size: .83rem; color: rgba(255,255,255,.45); line-height: 1.65; }
+
+  /* ─── TESTIMONIOS ─── */
+  .testimonios { background: var(--gris-claro); padding: 6rem 4rem; }
+  .testimonios .section-title { color: var(--negro); }
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .test-card {
+    background: var(--blanco);
+    border: 1px solid rgba(91,184,212,.15);
+    border-radius: 10px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all .35s;
+  }
+  .test-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    color: var(--celeste);
+    opacity: .08;
+    position: absolute;
+    top: -.5rem; left: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .test-card:hover {
+    border-color: rgba(91,184,212,.35);
+    box-shadow: 0 12px 40px rgba(91,184,212,.12);
+    transform: translateY(-4px);
+  }
+  .test-stars {
+    display: flex;
+    gap: .25rem;
+    margin-bottom: 1.2rem;
+  }
+  .test-stars span { color: var(--dorado); font-size: .9rem; }
+  .test-quote {
+    font-size: .95rem;
+    line-height: 1.8;
+    color: var(--gris);
+    font-style: italic;
+    margin-bottom: 1.8rem;
+    position: relative;
+    z-index: 1;
+  }
+  .test-bar { width: 32px; height: 2px; background: var(--dorado); margin-bottom: 1rem; }
+  .test-footer { display: flex; align-items: center; gap: 1rem; }
+  .test-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--celeste), var(--dorado));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--blanco);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .test-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--negro);
+  }
+  .test-role { font-size: .75rem; color: var(--gris); margin-top: .15rem; }
+
+  /* ─── POR QUÉ NOSOTROS ─── */
+  .porque { background: var(--blanco); }
+  .porque-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .porque-puntos { display: flex; flex-direction: column; gap: 1.8rem; }
+  .punto { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .punto-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--celeste-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .punto-icon svg { width: 20px; height: 20px; stroke: var(--celeste); fill: none; stroke-width: 1.5; }
+  .punto h4 { font-size: 1rem; font-weight: 500; color: var(--negro); margin-bottom: .3rem; }
+  .punto p { font-size: .85rem; color: var(--gris); line-height: 1.65; }
+  .porque-visual {
+    background: var(--negro);
+    border-radius: 16px;
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .porque-visual::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,184,212,.18), transparent);
+  }
+  .porque-visual::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,.12), transparent);
+  }
+  .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--blanco);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+  }
+  .quote em { color: var(--celeste); font-style: normal; }
+  .quote-author { font-size: .82rem; color: var(--dorado); letter-spacing: 1.5px; text-transform: uppercase; position: relative; z-index: 1; }
+
+  /* ─── CONTACTO ─── */
+  .contacto { background: var(--gris-claro); }
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contacto-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--negro);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .contacto-info p { font-size: .95rem; color: var(--gris); line-height: 1.8; margin-bottom: 2rem; }
+  .contacto-datos { display: flex; flex-direction: column; gap: 1rem; }
+  .dato { display: flex; align-items: center; gap: .8rem; font-size: .9rem; color: var(--gris); }
+  .dato svg { width: 18px; height: 18px; stroke: var(--celeste); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: .75rem;
+    color: var(--gris);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+    font-weight: 500;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: .9rem 1.2rem;
+    border: 1px solid rgba(91,184,212,.2);
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    color: var(--negro);
+    background: var(--blanco);
+    transition: border-color .25s, box-shadow .25s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--celeste);
+    box-shadow: 0 0 0 3px rgba(91,184,212,.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%;
+    padding: 1.1rem;
+    background: var(--celeste);
+    color: var(--blanco);
+    border: none;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: .5px;
+    transition: all .3s;
+  }
+  .form-submit:hover { background: var(--celeste-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,184,212,.3); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--negro);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+  .footer-brand {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: var(--blanco);
+  }
+  .footer-brand span { color: var(--dorado); font-weight: 700; }
+  .footer-copy { font-size: .78rem; color: rgba(255,255,255,.3); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: .78rem;
+    color: rgba(255,255,255,.35);
+    text-decoration: none;
+    transition: color .25s;
+  }
+  .footer-links a:hover { color: var(--celeste); }
+
+  /* ─── ANIMACIONES ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: .3; transform: scaleY(1); }
+    50%       { opacity: .8; transform: scaleY(1.1); }
+  }
+  .rv { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+  .rv.on { opacity: 1; transform: translateY(0); }
+  .rl { opacity: 0; transform: translateX(-36px); transition: opacity .75s ease, transform .75s ease; }
+  .rl.on { opacity: 1; transform: translateX(0); }
+  .rr { opacity: 0; transform: translateX(36px); transition: opacity .75s ease, transform .75s ease; }
+  .rr.on { opacity: 1; transform: translateX(0); }
+  .d1 { transition-delay: .1s; }
+  .d2 { transition-delay: .22s; }
+  .d3 { transition-delay: .34s; }
+  .d4 { transition-delay: .46s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 960px) {
+    nav, nav.scrolled { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero-content { padding: 8rem 1.5rem 4rem; }
+    .stats { grid-template-columns: repeat(2,1fr); padding: 2rem 1.5rem; }
+    .servicios-grid { grid-template-columns: 1fr; }
+    .proyecto-card { flex: 0 0 85vw; min-width: 280px; }
+    .proceso-steps { grid-template-columns: repeat(2,1fr); }
+    .proceso-steps::before { display: none; }
+    .test-grid { grid-template-columns: 1fr; }
+    .porque-grid { grid-template-columns: 1fr; }
+    .contacto-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    .carousel-track { padding: 1rem 1.5rem 2rem; }
+    .portafolio-header, .carousel-nav { padding: 0 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .proceso-steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 40 40" fill="none">
+      <line x1="20" y1="4"  x2="34" y2="13" stroke="#C9A84C" stroke-width="1.4"/>
+      <line x1="34" y1="13" x2="34" y2="27" stroke="#5BB8D4" stroke-width="1.4"/>
+      <line x1="34" y1="27" x2="20" y2="36" stroke="#C9A84C" stroke-width="1.4"/>
+      <line x1="20" y1="36" x2="6"  y2="27" stroke="#5BB8D4" stroke-width="1.4"/>
+      <line x1="6"  y1="27" x2="6"  y2="13" stroke="#C9A84C" stroke-width="1.4"/>
+      <line x1="6"  y1="13" x2="20" y2="4"  stroke="#5BB8D4" stroke-width="1.4"/>
+      <circle cx="20" cy="4"  r="2" fill="#C9A84C"/>
+      <circle cx="34" cy="13" r="2" fill="#5BB8D4"/>
+      <circle cx="34" cy="27" r="2" fill="#5BB8D4"/>
+      <circle cx="20" cy="36" r="2" fill="#C9A84C"/>
+      <circle cx="6"  cy="27" r="2" fill="#5BB8D4"/>
+      <circle cx="6"  cy="13" r="2" fill="#5BB8D4"/>
+      <circle cx="20" cy="20" r="4" fill="#C9A84C"/>
+      <circle cx="20" cy="20" r="2" fill="#5BB8D4"/>
+    </svg>
+    <span class="nav-brand"><span class="ne">NE</span><span class="t">T</span><span class="zia">ZIA</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto" class="nav-cta">Hablemos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO CON VIDEO -->
+<div class="hero" id="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto">
+    <source src="assets/Digital.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Servicios Digitales para Negocios Latinos</div>
+    <h1>Tu negocio merece<br><em>brillar</em> en el mundo<br><strong>digital</strong></h1>
+    <p class="hero-desc">Ayudamos a negocios latinos en EE.UU. y Latinoamérica a crecer con presencia digital profesional, auditorías estratégicas y páginas web que convierten visitantes en clientes reales.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Solicitar auditoría gratuita
+      </a>
+      <a href="#servicios" class="btn-secondary">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Auditoría Digital</span>
+    <span class="ticker-item">Diseño Web Profesional</span>
+    <span class="ticker-item">SEO Local</span>
+    <span class="ticker-item">Dashboard de Facturas</span>
+    <span class="ticker-item">Negocios Latinos</span>
+    <span class="ticker-item">Orlando, Florida</span>
+    <span class="ticker-item">Resultados Reales</span>
+    <span class="ticker-item">Auditoría Digital</span>
+    <span class="ticker-item">Diseño Web Profesional</span>
+    <span class="ticker-item">SEO Local</span>
+    <span class="ticker-item">Dashboard de Facturas</span>
+    <span class="ticker-item">Negocios Latinos</span>
+    <span class="ticker-item">Orlando, Florida</span>
+    <span class="ticker-item">Resultados Reales</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat rv">
+    <span class="stat-num">62M+</span>
+    <span class="stat-label">Latinos en EE.UU.</span>
+  </div>
+  <div class="stat rv d1">
+    <span class="stat-num">78%</span>
+    <span class="stat-label">Buscan online antes de comprar</span>
+  </div>
+  <div class="stat rv d2">
+    <span class="stat-num">$38B</span>
+    <span class="stat-label">Mercado hispano en crecimiento</span>
+  </div>
+  <div class="stat rv d3">
+    <span class="stat-num">3x</span>
+    <span class="stat-label">Más ventas con presencia digital</span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <span class="section-tag rv">Lo que hacemos</span>
+  <h2 class="section-title rv d1">Servicios diseñados para <em>hacer crecer</em> tu negocio</h2>
+  <p class="section-subtitle rv d2">Cada servicio está pensado para que negocios latinos compitan con presencia digital profesional, sin importar su tamaño o ubicación.</p>
+  <div class="servicios-grid">
+
+    <div class="servicio-card rv d1">
+      <div class="servicio-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <h3>Auditoría de Presencia Digital</h3>
+      <p>Analizamos tu negocio online con lupa: sitio web, redes sociales, posicionamiento en Google y visibilidad ante tus clientes. Te entregamos un diagnóstico claro con los puntos débiles y exactamente dónde atacar.</p>
+      <ul class="servicio-lista">
+        <li>Análisis de sitio web y velocidad</li>
+        <li>Revisión de redes sociales</li>
+        <li>Auditoría de SEO local</li>
+        <li>Comparativa con tu competencia</li>
+        <li>Plan de acción priorizado</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card rv d2">
+      <div class="servicio-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>Diseño y Desarrollo Web</h3>
+      <p>Creamos páginas web profesionales, rápidas y optimizadas que representan tu negocio con orgullo y convierten visitantes en clientes reales. Desde landing pages hasta sitios completos.</p>
+      <ul class="servicio-lista">
+        <li>Diseño personalizado y moderno</li>
+        <li>Optimizado para móvil y Google</li>
+        <li>Integración con WhatsApp y redes</li>
+        <li>Formularios y captación de leads</li>
+        <li>Entrega rápida en 7–14 días</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card rv d3">
+      <div class="servicio-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+      </div>
+      <h3>Auditoría SEO</h3>
+      <p>¿Tu negocio aparece en Google cuando alguien lo busca? Analizamos tu posicionamiento y te decimos exactamente qué hacer para que tus clientes te encuentren antes que a tu competencia.</p>
+      <ul class="servicio-lista">
+        <li>Análisis de palabras clave</li>
+        <li>Revisión técnica SEO</li>
+        <li>SEO local para tu ciudad</li>
+        <li>Recomendaciones de contenido</li>
+        <li>Reporte detallado en PDF</li>
+      </ul>
+    </div>
+
+    <div class="servicio-card rv d4">
+      <div class="servicio-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--celeste)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/><polyline points="15 14 17 16 21 12"/></svg>
+      </div>
+      <h3>Dashboard de Facturas y Finanzas</h3>
+      <p>Toma el control total de las finanzas de tu negocio con un panel claro y profesional. Sabe exactamente qué entra, qué sale y qué te deben — todo en un solo lugar.</p>
+      <ul class="servicio-lista">
+        <li>Panel de control de ingresos y gastos</li>
+        <li>Registro y seguimiento de facturas</li>
+        <li>Reportes mensuales automáticos</li>
+        <li>Control de clientes y pagos pendientes</li>
+        <li>Exportación a PDF o Excel</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="portafolio" id="portafolio">
+  <div class="portafolio-header">
+    <span class="section-tag rv">Nuestro trabajo</span>
+    <h2 class="section-title rv d1">Proyectos que <em>hablan</em> por sí solos</h2>
+    <p class="section-subtitle rv d2">Resultados reales para negocios latinos que apostaron por su presencia digital.</p>
+  </div>
+
+  <div class="carousel-wrapper">
+    <div class="carousel-track" id="carousel-track">
+
+      <!-- Card 1: Piscinas Caribe -->
+      <div class="proyecto-card rv d1">
+        <div class="proyecto-img">
+          <div class="proyecto-bg proyecto-bg-piscinas">
+            <div class="proyecto-icon-bg">
+              <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2">
+                <path d="M10 55 Q22 43 34 55 Q46 67 58 55 Q70 43 90 55" stroke-linecap="round"/>
+                <path d="M10 68 Q22 56 34 68 Q46 80 58 68 Q70 56 90 68" stroke-linecap="round"/>
+                <circle cx="50" cy="32" r="14"/>
+                <path d="M44 32 Q50 24 56 32"/>
+              </svg>
+            </div>
+          </div>
+          <span class="proyecto-badge">Piscinas</span>
+          <span class="proyecto-resultado">+180% consultas</span>
+        </div>
+        <div class="proyecto-content">
+          <div class="proyecto-servicio">Web + SEO Local</div>
+          <div class="proyecto-nombre">Piscinas Caribe</div>
+          <p class="proyecto-desc">Empresa de construcción de piscinas con años de experiencia. Necesitaba presencia digital profesional para captar clientes en EE.UU.</p>
+          <div class="proyecto-logro">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <span>De 0 a <strong>+180% consultas</strong> en 90 días</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Gabriela Torres Coaching -->
+      <div class="proyecto-card rv d2">
+        <div class="proyecto-img">
+          <div class="proyecto-bg proyecto-bg-coaching">
+            <div class="proyecto-icon-bg">
+              <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2">
+                <circle cx="50" cy="28" r="16"/>
+                <path d="M20 85 Q20 60 50 60 Q80 60 80 85" stroke-linecap="round"/>
+                <path d="M72 22 L80 14 M82 34 L92 34 M72 46 L80 54" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <span class="proyecto-badge">Coaching</span>
+          <span class="proyecto-resultado">+150 leads / 60 días</span>
+        </div>
+        <div class="proyecto-content">
+          <div class="proyecto-servicio">Web Profesional + Auditoría</div>
+          <div class="proyecto-nombre">Gabriela Torres Coaching</div>
+          <p class="proyecto-desc">Coach latina de negocios sin página web ni presencia digital. Sus clientes no podían encontrarla online.</p>
+          <div class="proyecto-logro">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <span><strong>+150 leads nuevos</strong> en los primeros 60 días</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Betty Realtor -->
+      <div class="proyecto-card rv d3">
+        <div class="proyecto-img">
+          <div class="proyecto-bg proyecto-bg-realtor">
+            <div class="proyecto-icon-bg">
+              <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2">
+                <path d="M50 15 L85 45 L85 85 L15 85 L15 45 Z"/>
+                <path d="M10 48 L50 15 L90 48" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="38" y="58" width="24" height="27"/>
+                <rect x="43" y="38" width="14" height="14" rx="1"/>
+              </svg>
+            </div>
+          </div>
+          <span class="proyecto-badge">Bienes Raíces</span>
+          <span class="proyecto-resultado">3 cierres en 1 mes</span>
+        </div>
+        <div class="proyecto-content">
+          <div class="proyecto-servicio">Web Profesional + SEO</div>
+          <div class="proyecto-nombre">Betty · Realtor</div>
+          <p class="proyecto-desc">Agente de bienes raíces latina buscando diferenciarse con imagen profesional para atraer compradores hispanos.</p>
+          <div class="proyecto-logro">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <span><strong>3 propiedades cerradas</strong> el primer mes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Clínica Dental Sonríe Latino -->
+      <div class="proyecto-card rv d4">
+        <div class="proyecto-img">
+          <div class="proyecto-bg proyecto-bg-dental">
+            <div class="proyecto-icon-bg">
+              <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2">
+                <path d="M35 18 C22 18 18 28 18 36 C18 52 25 62 30 75 C33 83 38 85 40 85 C42 85 44 80 44 72 C44 68 46 65 50 65 C54 65 56 68 56 72 C56 80 58 85 60 85 C62 85 67 83 70 75 C75 62 82 52 82 36 C82 28 78 18 65 18 C58 18 54 22 50 22 C46 22 42 18 35 18Z" stroke-linejoin="round"/>
+                <path d="M42 44 L47 49 L58 38" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <span class="proyecto-badge">Salud Dental</span>
+          <span class="proyecto-resultado">+90 pacientes / 3 meses</span>
+        </div>
+        <div class="proyecto-content">
+          <div class="proyecto-servicio">Web + SEO Local + Auditoría</div>
+          <div class="proyecto-nombre">Clínica Dental</div>
+          <p class="proyecto-desc">Clínica dental hispanohablante que atendía solo por referidos. Sin presencia digital ni reseñas en Google.</p>
+          <div class="proyecto-logro">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <span><strong>+90 pacientes nuevos</strong> en 3 meses</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-nav">
+    <button class="carousel-btn" id="prev-btn" aria-label="Anterior">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="carousel-dots">
+      <button class="carousel-dot active" data-index="0"></button>
+      <button class="carousel-dot" data-index="1"></button>
+      <button class="carousel-dot" data-index="2"></button>
+      <button class="carousel-dot" data-index="3"></button>
+    </div>
+    <button class="carousel-btn" id="next-btn" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <span class="section-tag rv" style="color:var(--dorado)">Cómo trabajamos</span>
+  <h2 class="section-title rv d1">Un proceso <em>claro</em> y sin sorpresas</h2>
+  <p class="section-subtitle rv d2" style="margin-bottom:4rem">Sabemos que tu tiempo es valioso. Por eso trabajamos de forma ordenada, transparente y siempre en comunicación contigo.</p>
+  <div class="proceso-steps">
+    <div class="paso rv d1">
+      <div class="paso-num">01</div>
+      <h4>Conversación inicial</h4>
+      <p>Entendemos tu negocio, tus metas y tus desafíos actuales en una llamada gratuita.</p>
+    </div>
+    <div class="paso rv d2">
+      <div class="paso-num">02</div>
+      <h4>Diagnóstico</h4>
+      <p>Analizamos tu presencia digital actual y preparamos un reporte con hallazgos concretos.</p>
+    </div>
+    <div class="paso rv d3">
+      <div class="paso-num">03</div>
+      <h4>Propuesta</h4>
+      <p>Te presentamos un plan claro con servicios, tiempos y costos. Sin letras pequeñas.</p>
+    </div>
+    <div class="paso rv d4">
+      <div class="paso-num">04</div>
+      <h4>Ejecución y entrega</h4>
+      <p>Trabajamos, te mantenemos informado y entregamos resultados medibles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="testimonios">
+  <span class="section-tag rv">Lo que dicen nuestros clientes</span>
+  <h2 class="section-title rv d1">Negocios latinos que ya <em>crecieron</em> con Netzia</h2>
+  <p class="section-subtitle rv d2">No son promesas — son resultados reales de dueños de negocio como tú.</p>
+  <div class="test-grid">
+
+    <div class="test-card rv d1">
+      <div class="test-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="test-quote">"Netzia nos ayudó a crear una presencia digital que realmente representa lo que somos. Ahora nuestros clientes nos encuentran en Google y nos contactan directamente. El cambio fue increíble."</p>
+      <div class="test-bar"></div>
+      <div class="test-footer">
+        <div class="test-avatar">PC</div>
+        <div>
+          <div class="test-name">Piscinas Caribe</div>
+          <div class="test-role">Empresa de piscinas · Florida</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card rv d2">
+      <div class="test-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="test-quote">"Pensé que todo estaba bien con mi presencia digital hasta que vi el diagnóstico. Tenía errores básicos en mi web, mis redes no decían quién era yo y Google ni me indexaba. Netzia me mostró exactamente dónde estaba fallando y cómo arreglarlo."</p>
+      <div class="test-bar"></div>
+      <div class="test-footer">
+        <div class="test-avatar">GT</div>
+        <div>
+          <div class="test-name">Gabriela Torres</div>
+          <div class="test-role">Coach de Negocios · Colombia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card rv d3">
+      <div class="test-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="test-quote">"La auditoría que me hizo Netzia fue un antes y un después. No sabía que mi perfil de Google estaba incompleto y que mis fotos espantaban clientes. Con los cambios que me recomendaron, empecé a recibir llamadas de compradores que antes ni me encontraban."</p>
+      <div class="test-bar"></div>
+      <div class="test-footer">
+        <div class="test-avatar">BR</div>
+        <div>
+          <div class="test-name">Betty</div>
+          <div class="test-role">Realtor · Florida</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="test-card rv d4">
+      <div class="test-stars">
+        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      </div>
+      <p class="test-quote">"Pensé que tener presencia digital era complicado y caro. Netzia lo hizo simple, rápido y al precio justo. Hoy mis pacientes me encuentran en Google sin que yo tenga que hacer nada."</p>
+      <div class="test-bar"></div>
+      <div class="test-footer">
+        <div class="test-avatar">DS</div>
+        <div>
+          <div class="test-name">Dr. Sánchez</div>
+          <div class="test-role">Clínica Dental · Texas</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POR QUÉ NOSOTROS -->
+<section class="porque" id="porque">
+  <div class="porque-grid">
+    <div>
+      <span class="section-tag rv">Por qué Netzia</span>
+      <h2 class="section-title rv d1">Hablamos tu idioma<br>— en todos los sentidos</h2>
+      <p class="section-subtitle rv d2">No somos una agencia genérica. Somos especialistas en negocios latinos con una visión clara: que cada emprendedor latino tenga la presencia digital que merece.</p>
+      <div class="porque-puntos">
+        <div class="punto rv d2">
+          <div class="punto-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>Especialistas en el mercado latino</h4>
+            <p>Entendemos la cultura, el idioma y las necesidades reales de los negocios hispanos en EE.UU. y Latinoamérica.</p>
+          </div>
+        </div>
+        <div class="punto rv d3">
+          <div class="punto-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div>
+            <h4>Resultados medibles</h4>
+            <p>No trabajamos con promesas vacías. Cada proyecto tiene objetivos claros y entregables concretos que puedes ver.</p>
+          </div>
+        </div>
+        <div class="punto rv d4">
+          <div class="punto-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>Entrega rápida</h4>
+            <p>Sabemos que en los negocios el tiempo es dinero. Trabajamos con plazos reales y los cumplimos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="porque-visual rl">
+      <p class="quote">"El que no aparece en internet, <em>no existe</em> para sus clientes."</p>
+      <p class="quote-author">— Netzia Digital Solutions</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <span class="section-tag rv">Hablemos</span>
+  <h2 class="section-title rv d1">Tu negocio merece <em>crecer</em></h2>
+  <p class="section-subtitle rv d2">Cuéntanos sobre tu negocio y te respondemos en menos de 24 horas. Primera consulta sin costo.</p>
+  <div class="contacto-grid">
+    <div class="contacto-info rl">
+      <h3>¿Listo para dar el siguiente paso?</h3>
+      <p>Trabajamos con negocios latinos en EE.UU., México, Venezuela, Colombia, Argentina y toda Latinoamérica. Si tienes un negocio y quieres crecer digitalmente, estamos aquí para ayudarte.</p>
+      <div class="contacto-datos">
+        <div class="dato">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>hola.netzia@gmail.com</span>
+        </div>
+        <div class="dato">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Orlando, Florida · Servicio global para latinos</span>
+        </div>
+        <div class="dato">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l.82-.82a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="https://wa.me/14075330117" target="_blank" style="color:inherit;text-decoration:none;transition:color .25s" onmouseover="this.style.color='var(--celeste)'" onmouseout="this.style.color='inherit'">WhatsApp · (407) 533-0117</a>
+        </div>
+      </div>
+    </div>
+    <form class="rr" onsubmit="return false;">
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="tu@correo.com">
+      </div>
+      <div class="form-group">
+        <label>¿Qué necesitas?</label>
+        <select>
+          <option value="">Selecciona un servicio</option>
+          <option>Auditoría de presencia digital</option>
+          <option>Diseño y desarrollo web</option>
+          <option>Auditoría SEO</option>
+          <option>Dashboard de facturas y finanzas</option>
+          <option>No sé, necesito orientación</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cuéntanos sobre tu negocio</label>
+        <textarea placeholder="¿A qué se dedica tu negocio? ¿Cuál es tu mayor desafío digital hoy?"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Enviar mensaje →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand"><span class="ne" style="color:var(--celeste);font-weight:300">NE</span><span style="color:var(--dorado);font-weight:700">T</span><span class="zia" style="color:var(--celeste);font-weight:300">ZIA</span></span>
+  <span class="footer-copy">© 2026 Netzia Digital Solutions · Todos los derechos reservados</span>
+  <div class="footer-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#portafolio">Portafolio</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</footer>
+
+<script>
+  // ── NAV scroll ──
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 60);
+  });
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.rv, .rl, .rr');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // ── Carousel ──
+  const track = document.getElementById('carousel-track');
+  const dots  = document.querySelectorAll('.carousel-dot');
+  let current = 0;
+
+  function getCardWidth() {
+    const card = track.querySelector('.proyecto-card');
+    if (!card) return 0;
+    const gap = 24;
+    return card.offsetWidth + gap;
+  }
+
+  function goTo(index) {
+    const cards = track.querySelectorAll('.proyecto-card');
+    const total = cards.length;
+    current = Math.max(0, Math.min(index, total - 1));
+    const offset = current * getCardWidth();
+    track.style.transform = `translateX(-${offset}px)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('prev-btn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next-btn').addEventListener('click', () => goTo(current + 1));
+  dots.forEach(dot => dot.addEventListener('click', () => goTo(+dot.dataset.index)));
+
+  // Auto-avance del carousel
+  let autoCarousel = setInterval(() => goTo((current + 1) % 4), 4000);
+  track.addEventListener('mouseenter', () => clearInterval(autoCarousel));
+  track.addEventListener('mouseleave', () => {
+    autoCarousel = setInterval(() => goTo((current + 1) % 4), 4000);
+  });
+
+  // ── Smooth anchors ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // ── Stats counter animation ──
+  const statNums = document.querySelectorAll('.stat-num');
+  const statsObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('counted');
+        statsObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => statsObs.observe(el));
+</script>
+
+</body>
+</html>
